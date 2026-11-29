@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALORANT PLAYER PROFILE</title>
+<style>
+:root{--bg:#101116;--panel:#1c1e27;--text:#f4f4f5;--muted:#a5a7b2;--red:#ff4655}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 8%,#57202a 0,transparent 28rem),var(--bg);color:var(--text);font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#101116eF;backdrop-filter:blur(10px)}
+.logo{font-weight:900;letter-spacing:2px}.logo span,h1 span{color:var(--red)}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}nav a:hover{color:white}
+main{max-width:1050px;margin:auto;padding:0 24px}
+.hero{min-height:390px;display:flex;align-items:center;padding:65px 0}
+.eyebrow{color:var(--red);font-weight:bold;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(42px,8vw,78px);line-height:1.05;margin:12px 0;letter-spacing:-3px}
+.intro{color:var(--muted);max-width:590px}
+.tag{display:inline-block;border:1px solid #ffffff30;padding:5px 12px;margin:14px 8px 0 0;border-radius:3px;font-size:12px}
+section{padding:35px 0 55px}.heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.heading h2{font-size:23px;margin:0}.heading:after{content:"";height:1px;background:#ffffff25;flex:1}
+.stats,.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:linear-gradient(145deg,#252833,var(--panel));border:1px solid #ffffff18;padding:22px;border-radius:8px}
+.label{color:var(--muted);font-size:13px}.value{font-size:32px;font-weight:800;margin-top:5px}
+.agent{min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.agent strong{font-size:21px}.agent span{color:var(--muted);font-size:13px}
+.about{background:var(--panel);border:1px solid #ffffff18;border-left:4px solid var(--red);padding:22px;border-radius:6px;color:#d5d6dc}
+button{background:var(--red);color:white;border:0;padding:12px 20px;border-radius:4px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.12)}#message{color:#ff9aa3;min-height:28px}
+footer{text-align:center;color:var(--muted);padding:28px;border-top:1px solid #ffffff20;font-size:12px}
+@media(max-width:650px){header{padding:15px 5%;}nav a{margin-left:10px;font-size:12px}.stats,.agents{grid-template-columns:1fr}.hero{min-height:340px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VALORANT<span>.</span></div>
+  <nav><a href="#stats">STATS</a><a href="#agents">AGENTS</a><a href="#about">ABOUT</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">PLAYER PROFILE / 2026</div>
+      <h1>PLAY YOUR<br><span>OWN GAME.</span></h1>
+      <p class="intro">自分のプレイスタイルや好きなエージェントを紹介する、VALORANTのプロフィールページです。数字はサンプルなので、自分の情報に合わせて変更できます。</p>
+      <span class="tag">TACTICAL FPS</span><span class="tag">TEAMWORK</span><span class="tag">RANKED</span>
+    </div>
+  </div>
+
+  <section id="stats">
+    <div class="heading"><h2>PLAYER DATA</h2></div>
+    <div class="stats">
+      <div class="card"><div class="label">MAIN ROLE</div><div class="value">FLEX</div></div>
+      <div class="card"><div class="label">FAVORITE MODE</div><div class="value">COMP</div></div>
+      <div class="card"><div class="label">PLAY STYLE</div><div class="value">TEAM</div></div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="heading"><h2>FAVORITE AGENTS</h2></div>
+    <div class="agents">
+      <div class="card agent"><strong>Gekko</strong><span>仲間と連携してエリアを広げる</span></div>
+      <div class="card agent"><strong>Omen</strong><span>スモークと奇襲で味方をサポート</span></div>
+      <div class="card agent"><strong>Clove</strong><span>積極的に仕掛けるコントローラー</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="heading"><h2>ABOUT THIS PAGE</h2></div>
+    <div class="about">
+      このページはHTMLで内容を作り、CSSで色やレイアウトを整え、JavaScriptでボタンの動きを追加しています。下のボタンを押すとメッセージが表示されます。
+      <br><button id="helloButton">クリックしてみる</button>
+      <div id="message" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer>UNOFFICIAL FAN PAGE · NOT AFFILIATED WITH RIOT GAMES</footer>
+<script>
+document.getElementById("helloButton").addEventListener("click", function () {
+  document.getElementById("message").textContent = "GG! 今日もナイスプレイ！";
+});
+</script>
+</body>
+</html>
